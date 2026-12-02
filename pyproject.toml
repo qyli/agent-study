@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-study"
+version = "0.1.0"
+description = "Python starter project for AI agent development with the OpenAI SDK"
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = [
+    "openai",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
