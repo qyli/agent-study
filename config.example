@@ -1,0 +1,18 @@
+# Copy to `config` and replace the model and key values.
+LLM_PROVIDER = "openai"
+LLM_MODEL = "your-openai-model"
+OPENAI_API_KEY = "your-openai-api-key"
+# OPENAI_BASE_URL = "https://api.openai.com/v1"
+LLM_TEMPERATURE = "0.2"
+LLM_MAX_TOKENS = "1024"
+LLM_TIMEOUT = "60"
+LLM_MAX_RETRIES = "2"
+
+# SerpApi key for the live web search tool.
+SERPAPI_API_KEY = "your-serpapi-api-key"
+SERPAPI_ENGINE = "google" # google (default), baidu, or bing
+
+# For local Ollama, use instead:
+# LLM_PROVIDER = "ollama"
+# LLM_MODEL = "your-local-ollama-model"
+# OLLAMA_BASE_URL = "http://localhost:11434/v1"
