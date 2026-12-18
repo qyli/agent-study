@@ -81,15 +81,12 @@ class ReactAgent:
             raw_input = parsed_output.tool_input or ""
             assert tool_name is not None
             if len(raw_input) > self.max_tool_input_length:
-                observation: Any = {
-                    "error": f"工具输入超过 {self.max_tool_input_length} 个字符"
-                }
-            else:
-                try:
-                    tool_input = self._parse_tool_input(raw_input)
-                    observation = self.tools.execute(tool_name, tool_input)
-                except Exception as error:
-                    observation = {"error": f"{type(error).__name__}: {error}"}
+                raise ReactAgentError(
+                    f"工具输入超过 {self.max_tool_input_length} 个字符"
+                )
+
+            tool_input = self._parse_tool_input(raw_input)
+            observation = self.tools.execute(tool_name, tool_input)
 
             history.append(f"Action: {tool_name}[{raw_input}]\nObservation: {self._serialize(observation)}")
 

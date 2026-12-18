@@ -14,6 +14,10 @@ _ENGINE = "SERPAPI_ENGINE"
 _SUPPORTED_ENGINES = {"google", "baidu", "bing"}
 
 
+class SearchError(RuntimeError):
+    """Raised when SerpApi cannot provide usable search results."""
+
+
 class SerpApiSearch:
     """Search a configured engine through SerpApi and return compact results."""
 
@@ -93,6 +97,8 @@ class SerpApiSearch:
             params["location"] = location.strip()
 
         response = SerpApiClient(params, timeout=self._timeout).get_dict()
+        if response.get("error"):
+            raise SearchError(f"SerpApi 搜索失败：{response['error']}")
 
         # Prefer direct answers from Google's answer box or knowledge graph.
         # Only fall back to organic snippets when neither has usable content.
@@ -129,6 +135,10 @@ class SerpApiSearch:
             }
             for item in response.get("organic_results", [])[:3]
         ]
+        if not results:
+            raise SearchError(
+                f"SerpApi 搜索未返回可用结果（engine={selected_engine}, query={normalized_query!r}）"
+            )
         return {
             "query": normalized_query,
             "answer": None,

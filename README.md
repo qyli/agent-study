@@ -109,6 +109,9 @@ The tool prioritizes a direct answer from SerpApi's `answer_box` or
 first three organic results with their titles, URLs, and snippets. It
 accepts optional `engine`, `num_results` (1-10), `language`, `country`, and
 `location` arguments when the model needs a different engine or localized results.
+If SerpApi reports an error or returns no usable answer/results, the tool raises
+`SearchError`; `ReactAgent` propagates tool errors directly instead of sending
+failure details back to the model.
 
 ### ReAct agent
 
