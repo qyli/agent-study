@@ -130,3 +130,45 @@ with LLMClient() as model:
     agent = ReactAgent(model, tools)
     print(agent.invoke("搜索英伟达最新的 GPU 产品信息"))
 ```
+
+### AutoGen AgentChat
+
+Install the optional integration with `python -m pip install -e '.[autogen]'`.
+The adapter reads the existing `LLM_PROVIDER`, `LLM_MODEL` and provider
+credentials from `config` or the environment. For Ollama, use its OpenAI
+compatible endpoint and a model that supports tool calling if using tools.
+
+```python
+import asyncio
+from agent_study.autogen import create_autogen_agent, create_model_client
+
+async def main():
+    client = create_model_client()
+    try:
+        agent = create_autogen_agent(client)
+        result = await agent.run(task="介绍一下 AutoGen")
+        print(result.messages[-1].content)
+    finally:
+        await client.close()
+
+asyncio.run(main())
+```
+
+### LangGraph
+
+Install with `python -m pip install -e '.[langgraph]'`. The graph reads the
+same model configuration as the other agents and can reuse registered tools.
+
+```python
+from agent_study.langgraph import create_graph
+from agent_study.tools import ToolManager, register_serpapi_search
+
+tools = ToolManager()
+register_serpapi_search(tools)
+graph = create_graph(tools)
+result = graph.invoke({"messages": [("user", "搜索河南博物院开放时间")]})
+print(result["messages"][-1].content)
+```
+
+The graph routes model tool calls through `ToolManager`; tool errors propagate
+to the caller. Use a model that supports function calling when enabling tools.

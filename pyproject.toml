@@ -13,5 +13,10 @@ dependencies = [
     "google-search-results",
 ]
 
+[project.optional-dependencies]
+autogen = ["autogen-agentchat>=0.7,<0.8", "autogen-ext[openai]>=0.7,<0.8"]
+
+langgraph = ["langgraph>=1,<2", "langchain-openai>=1,<2"]
+
 [tool.setuptools.packages.find]
 where = ["src"]
